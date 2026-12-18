@@ -1,0 +1,529 @@
+{
+  "features": [
+    {
+      "id": "F1",
+      "milestone": "M1",
+      "title": "Create a daily task with a staged plan",
+      "criteria": [
+        "From Tasks, the add button opens the task editor; entering name 'Take Lexapro', schedule Daily, stages Quiet (no time), Unlock at 12:00, Unlock + interval at 14:00 every 5 min, and saving returns to the task list showing the task with a one-line summary",
+        "The saved task survives force-stopping and relaunching the app",
+        "Saving with an empty name is refused with an inline message at the name field"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M1-3/f1-saved-tasks.png",
+        ".app-build/evidence/M1-3/f1-after-forcestop.png",
+        ".app-build/evidence/M1-3/f1-empty-name-error.png"
+      ],
+      "verdict": ".app-build/reviews/M1-eval-3.json"
+    },
+    {
+      "id": "F2",
+      "milestone": "M1",
+      "title": "Today shows the day's reminders with status",
+      "criteria": [
+        "Today lists every reminder for the current task day in scheduled-time order with task name, scheduled time and a written status",
+        "An active reminder appears as the large lead band at the top with task name, stage line and a Done button",
+        "Additional active reminders appear as compact bands beneath the lead band; tapping one expands it to show its own Done and Snooze",
+        "Done reminders appear in a Done section showing 'Done at HH:MM'"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M1-3/f2-ordering-4active.png",
+        ".app-build/evidence/M1-3/prev2-quiet-lead-band.png",
+        ".app-build/evidence/M1-3/f2-expand-midday-scrolled.png",
+        ".app-build/evidence/M1-3/f6-today-after-band-done.png"
+      ],
+      "verdict": ".app-build/reviews/M1-eval-3.json"
+    },
+    {
+      "id": "F3",
+      "milestone": "M1",
+      "title": "Quiet stage posts a silent notification",
+      "criteria": [
+        "When a Quiet stage starts, a notification for the task appears in the shade with a Done action and no heads-up pop-up"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M1-3/f3-quiet-check.txt"
+      ],
+      "verdict": ".app-build/reviews/M1-eval-3.json"
+    },
+    {
+      "id": "F4",
+      "milestone": "M1",
+      "title": "Unlock stage pops up on every unlock",
+      "criteria": [
+        "With an Unlock stage active and the screen locked, unlocking the device shows a heads-up notification for the task within 3 seconds",
+        "Locking and unlocking again shows the heads-up again",
+        "While an Unlock or Unlock + interval stage is active, a low-priority 'Watching for unlock' notification is present; it disappears when no reminder needs it"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M1-3/f4-fg-4cycles.txt",
+        ".app-build/evidence/M1-3/f4-home-4cycles.txt",
+        ".app-build/evidence/M1-3/f4-watcher-gone.txt"
+      ],
+      "verdict": ".app-build/reviews/M1-eval-3.json"
+    },
+    {
+      "id": "F5",
+      "milestone": "M1",
+      "title": "Unlock + interval repeats while unlocked",
+      "criteria": [
+        "With an Unlock + interval stage of 1 minute active and the screen kept unlocked, a heads-up appears again about every minute (3 consecutive observed)",
+        "After the screen is turned off, no further pop-ups occur until the next unlock"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M1-3/f5-unlocked-repeats.txt",
+        ".app-build/evidence/M1-3/f5-screen-off-check.txt"
+      ],
+      "verdict": ".app-build/reviews/M1-eval-3.json"
+    },
+    {
+      "id": "F6",
+      "milestone": "M1",
+      "title": "Done from notification or app",
+      "criteria": [
+        "Tapping Done on the notification removes it, stops further pop-ups on unlock, and Today shows 'Done at HH:MM' for that reminder",
+        "Tapping Done on the Today band marks it done and removes its notification"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M1-3/f6-unlock-after-shade-done.txt",
+        ".app-build/evidence/M1-3/f6-today-after-band-done.png"
+      ],
+      "verdict": ".app-build/reviews/M1-eval-3.json"
+    },
+    {
+      "id": "F7",
+      "milestone": "M2",
+      "title": "Schedule types",
+      "criteria": [
+        "An every-2-days task starting today appears on Today and on the day after tomorrow, not on tomorrow (via the day stepper)",
+        "A several-times-a-day task with 10:00, 16:00 and 22:00 shows three reminders on Today",
+        "A one-off task dated tomorrow appears only on tomorrow",
+        "A task with an end date yesterday creates no reminder today"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M2-2/f7-today-2.png",
+        ".app-build/evidence/M2-2/f7-tomorrow-1.png",
+        ".app-build/evidence/M2-2/f7-tomorrow-2.png",
+        ".app-build/evidence/M2-2/f7-day-after-tomorrow-1.png",
+        ".app-build/evidence/M2-2/f7-today-2.png",
+        ".app-build/evidence/M2-2/f7-today-3.png",
+        ".app-build/evidence/M2-2/f7-today-1.png",
+        ".app-build/evidence/M2-2/f7-today-2.png",
+        ".app-build/evidence/M2-2/f7-tomorrow-1.png",
+        ".app-build/evidence/M2-2/f7-day-after-tomorrow-1.png",
+        ".app-build/evidence/M2-2/f7-tasks-list.png",
+        ".app-build/evidence/M2-2/f7-today-1.png",
+        ".app-build/evidence/M2-2/f7-today-2.png",
+        ".app-build/evidence/M2-2/f7-today-3.png"
+      ],
+      "verdict": ".app-build/reviews/M2-eval-2.json"
+    },
+    {
+      "id": "F8",
+      "milestone": "M2",
+      "title": "Later and Snooze",
+      "criteria": [
+        "With Show Later enabled, the notification has a Later action; tapping it removes the notification without marking done and it pops again on the next unlock",
+        "Snooze on an Unlock notification (labelled with the duration) leaves a quiet 'Snoozed until HH:MM' entry and suppresses pop-ups on unlock during the snooze; Today shows the Snoozed status"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M2-2/f8-shade-later-snooze.png",
+        ".app-build/evidence/M2-2/f8-after-later-notif.txt",
+        ".app-build/evidence/M2-2/f8-f9-today-after-later-and-swipe.png",
+        ".app-build/evidence/M2-2/f8-f9-unlock-after-later-and-swipe.txt",
+        ".app-build/evidence/M2-2/f8-shade-snoozed.png",
+        ".app-build/evidence/M2-2/f8-shade-snoozed-notif.txt",
+        ".app-build/evidence/M2-2/f8-f6-unlock-after-snooze-and-done.txt",
+        ".app-build/evidence/M2-2/f8-f11-f6-today-mid.png"
+      ],
+      "verdict": ".app-build/reviews/M2-eval-2.json"
+    },
+    {
+      "id": "F9",
+      "milestone": "M2",
+      "title": "Swipe-dismiss and non-swipeable option",
+      "criteria": [
+        "Swiping away a reminder notification records 'Dismissed, not done' (visible in its history) and the next unlock pops it again",
+        "With 'Can't be swiped away' on, swiping the notification leaves it in the shade (it returns immediately, without a pop-up)"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M2-2/f8-f9-today-after-later-and-swipe.png",
+        ".app-build/evidence/M2-2/f9-detail-dismissed.png",
+        ".app-build/evidence/M2-2/f8-f9-unlock-after-later-and-swipe.txt",
+        ".app-build/evidence/M2-2/f9-nonswipeable-after-swipe.png",
+        ".app-build/evidence/M2-2/f9-nonswipeable-check.txt"
+      ],
+      "verdict": ".app-build/reviews/M2-eval-2.json"
+    },
+    {
+      "id": "F10",
+      "milestone": "M2",
+      "title": "Reminder detail sheet and history",
+      "criteria": [
+        "Tapping a reminder on Today opens its detail with plan, current stage marked, and a timestamped event history",
+        "Skip marks it Skipped and removes its notification; Undo restores it",
+        "Undo on a done reminder returns it to Active (or its plan's status)"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M2-2/detail-light-1.0.png",
+        ".app-build/evidence/M2-2/f9-detail-dismissed.png",
+        ".app-build/evidence/M2-2/f10-after-skip.png",
+        ".app-build/evidence/M2-2/f10-skip-notif-check.txt",
+        ".app-build/evidence/M2-2/f10-after-undo-skip.png",
+        ".app-build/evidence/M2-2/f10-done-detail.png",
+        ".app-build/evidence/M2-2/f10-after-undo-done.png",
+        ".app-build/evidence/M2-2/f10-today-after-undo-done.png"
+      ],
+      "verdict": ".app-build/reviews/M2-eval-2.json"
+    },
+    {
+      "id": "F11",
+      "milestone": "M2",
+      "title": "Missed cutoff",
+      "criteria": [
+        "A reminder not done by the next day start shows as Missed on that day's history and its notification is gone",
+        "For a several-times-a-day task, the earlier dose becomes Missed when the next dose's first stage starts"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M2-2/f11-before-daystart-1550.png",
+        ".app-build/evidence/M2-2/f11-notifs-before-1550.txt",
+        ".app-build/evidence/M2-2/f11-notifs-after-1550.txt",
+        ".app-build/evidence/M2-2/f11-f12-yesterday-missed.png",
+        ".app-build/evidence/M2-2/f11-dose-before-1600.png",
+        ".app-build/evidence/M2-2/f8-f11-f6-today-mid.png",
+        ".app-build/evidence/M2-2/f11-f6-today-bottom.png"
+      ],
+      "verdict": ".app-build/reviews/M2-eval-2.json"
+    },
+    {
+      "id": "F12",
+      "milestone": "M2",
+      "title": "History navigation",
+      "criteria": [
+        "Previous/next day controls and a date picker on Today move between days; past days show final statuses"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M2-2/f11-f12-yesterday-missed.png",
+        ".app-build/evidence/M2-2/prev7-done-late-row.png",
+        ".app-build/evidence/M2-2/f12-datepicker.png",
+        ".app-build/evidence/M2-2/f12-jumped-fri18.png"
+      ],
+      "verdict": ".app-build/reviews/M2-eval-2.json"
+    },
+    {
+      "id": "F13",
+      "milestone": "M2",
+      "title": "Pause, archive, restore, delete",
+      "criteria": [
+        "Pausing a task with an active reminder today marks it Skipped and removes its notification; the task shows under Paused",
+        "Archiving moves the task under Archived; restoring returns it to active; deleting asks for confirmation and removes it"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M2-2/f13-tasks-paused.png",
+        ".app-build/evidence/M2-2/f13-pause-notif-check.txt",
+        ".app-build/evidence/M2-2/f13-today-skipped.png",
+        ".app-build/evidence/M2-2/f13-tasks-archived-expanded.png",
+        ".app-build/evidence/M2-2/f13-tasks-restored.png",
+        ".app-build/evidence/M2-2/f13-delete-confirm.png",
+        ".app-build/evidence/M2-2/f13-after-delete.png"
+      ],
+      "verdict": ".app-build/reviews/M2-eval-2.json"
+    },
+    {
+      "id": "F14",
+      "milestone": "M2",
+      "title": "Editor validation and unsaved changes",
+      "criteria": [
+        "Stage times out of order are refused with an inline message naming the stage",
+        "Pressing Back with unsaved changes asks to discard or keep editing"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/M2-2/f14-02-stage-order-error.png",
+        ".app-build/evidence/M2-2/f14-08-offset-order-error.png",
+        ".app-build/evidence/M2-2/f14-06-every-n-31.png",
+        ".app-build/evidence/M2-2/f14-10-discard-dialog.png"
+      ],
+      "verdict": ".app-build/reviews/M2-eval-2.json"
+    },
+    {
+      "id": "F15",
+      "milestone": "M3",
+      "title": "Settings",
+      "criteria": [
+        "Settings shows day start (default 04:00) and snooze duration (default 1 h); changing snooze to 30 min changes the notification's Snooze label to 'Snooze 30 min'",
+        "Settings shows the app version and opens the setup checklist"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/final-1/f15-settings-default.png",
+        ".app-build/evidence/final-1/f15-settings-30min.png",
+        ".app-build/evidence/final-1/f8-shade-meditate-actions.png",
+        ".app-build/evidence/final-1/f15-settings-version.png",
+        ".app-build/evidence/final-1/f15-opens-setup.png"
+      ],
+      "verdict": ".app-build/reviews/final-eval-1.json"
+    },
+    {
+      "id": "F16",
+      "milestone": "M3",
+      "title": "Setup checklist and banner",
+      "criteria": [
+        "On first launch after install, the setup checklist appears with notifications, precise alarms, battery optimisation, Sony power saving, and Do Not Disturb items, each with its state",
+        "Revoking notification permission makes a banner appear on Today linking to setup"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/final-1/f16-setup-top.png",
+        ".app-build/evidence/final-1/f16-setup-bottom.png",
+        ".app-build/evidence/final-1/f16-today-banner.png",
+        ".app-build/evidence/final-1/f16-fix-opens-setup.png"
+      ],
+      "verdict": ".app-build/reviews/final-eval-1.json"
+    },
+    {
+      "id": "F17",
+      "milestone": "M3",
+      "title": "Survives restart",
+      "criteria": [
+        "After an emulator reboot, an active Unlock reminder still pops on the first unlock"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/final-1/f17-reboot.txt"
+      ],
+      "verdict": ".app-build/reviews/final-eval-1.json"
+    },
+    {
+      "id": "F18",
+      "milestone": "M3",
+      "title": "Debug sample tasks",
+      "criteria": [
+        "In the debug build, Settings offers 'Load sample tasks' which creates the nine example tasks from HANDOVER.md section 3.5"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/final-1/f18-after-load.png",
+        ".app-build/evidence/final-1/f18-tasks-top.png",
+        ".app-build/evidence/final-1/f18-tasks-bottom.png"
+      ],
+      "verdict": ".app-build/reviews/final-eval-1.json"
+    },
+    {
+      "id": "F19",
+      "milestone": "M3",
+      "title": "Dark mode, font scale, accessibility",
+      "criteria": [
+        "In dark mode Today, Tasks, Settings and the editor render with legible text and no light-mode artifacts",
+        "At font scale 2.0 no text on Today or the editor is clipped or overlapping",
+        "Every interactive element on Today and Tasks has a TalkBack label (content description or text) and is at least 48dp"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/final-1/f19-dark-today-top.png",
+        ".app-build/evidence/final-1/f19-dark-tasks.png",
+        ".app-build/evidence/final-1/f19-dark-settings.png",
+        ".app-build/evidence/final-1/f19-dark-editor.png",
+        ".app-build/evidence/final-1/f19-font20-today-lead.png",
+        ".app-build/evidence/final-1/f19-font20-today-bottom.png",
+        ".app-build/evidence/final-1/f19-font20-editor-top.png",
+        ".app-build/evidence/final-1/f19-font20-editor-repeat.png",
+        ".app-build/evidence/final-1/f19-a11y-audit.txt"
+      ],
+      "verdict": ".app-build/reviews/final-eval-1.json"
+    },
+    {
+      "id": "F20",
+      "milestone": "M3",
+      "title": "Empty states",
+      "criteria": [
+        "With no tasks, Today shows 'Nothing scheduled' with an add-task button, and Tasks shows an explanation with 'Add task'"
+      ],
+      "passes": true,
+      "evidence": [
+        ".app-build/evidence/final-1/f20-today-empty.png",
+        ".app-build/evidence/final-1/f20-tasks-empty.png"
+      ],
+      "verdict": ".app-build/reviews/final-eval-1.json"
+    }
+  ],
+  "locked": [
+    {
+      "id": "F1",
+      "title": "Create a daily task with a staged plan",
+      "criteria": [
+        "From Tasks, the add button opens the task editor; entering name 'Take Lexapro', schedule Daily, stages Quiet (no time), Unlock at 12:00, Unlock + interval at 14:00 every 5 min, and saving returns to the task list showing the task with a one-line summary",
+        "The saved task survives force-stopping and relaunching the app",
+        "Saving with an empty name is refused with an inline message at the name field"
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Today shows the day's reminders with status",
+      "criteria": [
+        "Today lists every reminder for the current task day in scheduled-time order with task name, scheduled time and a written status",
+        "An active reminder appears as the large lead band at the top with task name, stage line and a Done button",
+        "Additional active reminders appear as compact bands beneath the lead band; tapping one expands it to show its own Done and Snooze",
+        "Done reminders appear in a Done section showing 'Done at HH:MM'"
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Quiet stage posts a silent notification",
+      "criteria": [
+        "When a Quiet stage starts, a notification for the task appears in the shade with a Done action and no heads-up pop-up"
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "Unlock stage pops up on every unlock",
+      "criteria": [
+        "With an Unlock stage active and the screen locked, unlocking the device shows a heads-up notification for the task within 3 seconds",
+        "Locking and unlocking again shows the heads-up again",
+        "While an Unlock or Unlock + interval stage is active, a low-priority 'Watching for unlock' notification is present; it disappears when no reminder needs it"
+      ]
+    },
+    {
+      "id": "F5",
+      "title": "Unlock + interval repeats while unlocked",
+      "criteria": [
+        "With an Unlock + interval stage of 1 minute active and the screen kept unlocked, a heads-up appears again about every minute (3 consecutive observed)",
+        "After the screen is turned off, no further pop-ups occur until the next unlock"
+      ]
+    },
+    {
+      "id": "F6",
+      "title": "Done from notification or app",
+      "criteria": [
+        "Tapping Done on the notification removes it, stops further pop-ups on unlock, and Today shows 'Done at HH:MM' for that reminder",
+        "Tapping Done on the Today band marks it done and removes its notification"
+      ]
+    },
+    {
+      "id": "F7",
+      "title": "Schedule types",
+      "criteria": [
+        "An every-2-days task starting today appears on Today and on the day after tomorrow, not on tomorrow (via the day stepper)",
+        "A several-times-a-day task with 10:00, 16:00 and 22:00 shows three reminders on Today",
+        "A one-off task dated tomorrow appears only on tomorrow",
+        "A task with an end date yesterday creates no reminder today"
+      ]
+    },
+    {
+      "id": "F8",
+      "title": "Later and Snooze",
+      "criteria": [
+        "With Show Later enabled, the notification has a Later action; tapping it removes the notification without marking done and it pops again on the next unlock",
+        "Snooze on an Unlock notification (labelled with the duration) leaves a quiet 'Snoozed until HH:MM' entry and suppresses pop-ups on unlock during the snooze; Today shows the Snoozed status"
+      ]
+    },
+    {
+      "id": "F9",
+      "title": "Swipe-dismiss and non-swipeable option",
+      "criteria": [
+        "Swiping away a reminder notification records 'Dismissed, not done' (visible in its history) and the next unlock pops it again",
+        "With 'Can't be swiped away' on, swiping the notification leaves it in the shade (it returns immediately, without a pop-up)"
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "Reminder detail sheet and history",
+      "criteria": [
+        "Tapping a reminder on Today opens its detail with plan, current stage marked, and a timestamped event history",
+        "Skip marks it Skipped and removes its notification; Undo restores it",
+        "Undo on a done reminder returns it to Active (or its plan's status)"
+      ]
+    },
+    {
+      "id": "F11",
+      "title": "Missed cutoff",
+      "criteria": [
+        "A reminder not done by the next day start shows as Missed on that day's history and its notification is gone",
+        "For a several-times-a-day task, the earlier dose becomes Missed when the next dose's first stage starts"
+      ]
+    },
+    {
+      "id": "F12",
+      "title": "History navigation",
+      "criteria": [
+        "Previous/next day controls and a date picker on Today move between days; past days show final statuses"
+      ]
+    },
+    {
+      "id": "F13",
+      "title": "Pause, archive, restore, delete",
+      "criteria": [
+        "Pausing a task with an active reminder today marks it Skipped and removes its notification; the task shows under Paused",
+        "Archiving moves the task under Archived; restoring returns it to active; deleting asks for confirmation and removes it"
+      ]
+    },
+    {
+      "id": "F14",
+      "title": "Editor validation and unsaved changes",
+      "criteria": [
+        "Stage times out of order are refused with an inline message naming the stage",
+        "Pressing Back with unsaved changes asks to discard or keep editing"
+      ]
+    },
+    {
+      "id": "F15",
+      "title": "Settings",
+      "criteria": [
+        "Settings shows day start (default 04:00) and snooze duration (default 1 h); changing snooze to 30 min changes the notification's Snooze label to 'Snooze 30 min'",
+        "Settings shows the app version and opens the setup checklist"
+      ]
+    },
+    {
+      "id": "F16",
+      "title": "Setup checklist and banner",
+      "criteria": [
+        "On first launch after install, the setup checklist appears with notifications, precise alarms, battery optimisation, Sony power saving, and Do Not Disturb items, each with its state",
+        "Revoking notification permission makes a banner appear on Today linking to setup"
+      ]
+    },
+    {
+      "id": "F17",
+      "title": "Survives restart",
+      "criteria": [
+        "After an emulator reboot, an active Unlock reminder still pops on the first unlock"
+      ]
+    },
+    {
+      "id": "F18",
+      "title": "Debug sample tasks",
+      "criteria": [
+        "In the debug build, Settings offers 'Load sample tasks' which creates the nine example tasks from HANDOVER.md section 3.5"
+      ]
+    },
+    {
+      "id": "F19",
+      "title": "Dark mode, font scale, accessibility",
+      "criteria": [
+        "In dark mode Today, Tasks, Settings and the editor render with legible text and no light-mode artifacts",
+        "At font scale 2.0 no text on Today or the editor is clipped or overlapping",
+        "Every interactive element on Today and Tasks has a TalkBack label (content description or text) and is at least 48dp"
+      ]
+    },
+    {
+      "id": "F20",
+      "title": "Empty states",
+      "criteria": [
+        "With no tasks, Today shows 'Nothing scheduled' with an add-task button, and Tasks shows an explanation with 'Add task'"
+      ]
+    }
+  ],
+  "amendments": []
+}

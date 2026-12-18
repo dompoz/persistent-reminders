@@ -1,0 +1,206 @@
+{
+  "evaluator": "gemini-4-neon",
+  "milestone": "M1",
+  "round": 3,
+  "viewports": [
+    "phone font 1.0",
+    "font 1.5",
+    "dark"
+  ],
+  "features": [
+    {
+      "id": "F1",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "From Tasks, the add button opens the task editor; entering name 'Take Lexapro', schedule Daily, stages Quiet (no time), Unlock at 12:00, Unlock + interval at 14:00 every 5 min, and saving returns to the task list showing the task with a one-line summary",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f1-saved-tasks.png"
+        },
+        {
+          "name": "The saved task survives force-stopping and relaunching the app",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f1-after-forcestop.png"
+        },
+        {
+          "name": "Saving with an empty name is refused with an inline message at the name field",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f1-empty-name-error.png"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Today lists every reminder for the current task day in scheduled-time order with task name, scheduled time and a written status",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f2-ordering-4active.png"
+        },
+        {
+          "name": "An active reminder appears as the large lead band at the top with task name, stage line and a Done button",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/prev2-quiet-lead-band.png"
+        },
+        {
+          "name": "Additional active reminders appear as compact bands beneath the lead band; tapping one expands it to show its own Done and Snooze",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f2-expand-midday-scrolled.png"
+        },
+        {
+          "name": "Done reminders appear in a Done section showing 'Done at HH:MM'",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f6-today-after-band-done.png"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "When a Quiet stage starts, a notification for the task appears in the shade with a Done action and no heads-up pop-up",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f3-quiet-check.txt"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "With an Unlock stage active and the screen locked, unlocking the device shows a heads-up notification for the task within 3 seconds",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f4-fg-4cycles.txt"
+        },
+        {
+          "name": "Locking and unlocking again shows the heads-up again",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f4-home-4cycles.txt"
+        },
+        {
+          "name": "While an Unlock or Unlock + interval stage is active, a low-priority 'Watching for unlock' notification is present; it disappears when no reminder needs it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f4-watcher-gone.txt"
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "With an Unlock + interval stage of 1 minute active and the screen kept unlocked, a heads-up appears again about every minute (3 consecutive observed)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f5-unlocked-repeats.txt"
+        },
+        {
+          "name": "After the screen is turned off, no further pop-ups occur until the next unlock",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f5-screen-off-check.txt"
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Tapping Done on the notification removes it, stops further pop-ups on unlock, and Today shows 'Done at HH:MM' for that reminder",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f6-unlock-after-shade-done.txt"
+        },
+        {
+          "name": "Tapping Done on the Today band marks it done and removes its notification",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M1-3/f6-today-after-band-done.png"
+        }
+      ]
+    }
+  ],
+  "previous_findings": [
+    {
+      "summary": "P1 (F4): Foreground Trigger.APP silent-repost race aborted or delayed heads-up notifications on unlock.",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M1-3/f4-systemui-peek.txt"
+    },
+    {
+      "summary": "P1 (F2): Active Quiet lead band omitted 'Quiet' stage style in text.",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M1-3/prev2-quiet-lead-band.png"
+    },
+    {
+      "summary": "P2 (F2): Today active bands sorted by stage style urgency instead of scheduled time (and alphabetical ties).",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M1-3/f2-snoozed-order.png"
+    },
+    {
+      "summary": "P3 (F2): At 1.5x font scale, Done row task names squeezed into mid-word wraps between time and 'Done at HH:MM'.",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M1-3/font15-today-done.png"
+    }
+  ],
+  "findings": [],
+  "rubric": [
+    {
+      "name": "hierarchy",
+      "score": 3,
+      "why": "Lead band anchors Today above compact bands, Later today, and Done rows; status bar insets clip cleanly on scroll across light 1.0, dark mode, and 1.5x font scale.",
+      "evidence": ".app-build/evidence/M1-3/f2-ordering-4active.png"
+    },
+    {
+      "name": "consistency with DESIGN.md",
+      "score": 3,
+      "why": "Static Next Sign light/dark palette, full-bleed square bands, tabular row times, hairline rows without cards, Tasks-only FAB, single-expanded compact band, Quiet lead stage-style text, and scheduled-time/snoozed-last ordering all align with DESIGN.md and SPEC.md (Done/Upcoming rows stack status under task name to preserve legibility at larger font scales).",
+      "evidence": ".app-build/evidence/M1-3/dark-today-bands.png"
+    },
+    {
+      "name": "states",
+      "score": 3,
+      "why": "Empty/whitespace name validation, 8/8 foreground+home unlock cycles with zero silent-repost aborts (16/16 PEEK allowed), 1-min repeat cadence and 87s screen-off suppression, quiet silent notification, watcher lifecycle, swiped-away state, and snoozed band reordering all behave reliably.",
+      "evidence": ".app-build/evidence/M1-3/f4-systemui-peek.txt"
+    },
+    {
+      "name": "font scaling",
+      "score": 3,
+      "why": "At 1.5x font scale Today lead/compact bands, Done rows, Tasks, Editor, and Settings remain cleanly legible with zero clipping, overlap, or mid-word wraps.",
+      "evidence": ".app-build/evidence/M1-3/font15-today-done.png"
+    },
+    {
+      "name": "accessibility basics",
+      "score": 3,
+      "why": "All interactive elements across Today, Tasks, Editor, and Settings meet >=48dp and carry TalkBack labels (0 missing labels, 0 small unclipped targets), contrast is legible in light and dark modes, and every status and stage style (including Quiet lead band and swiped-away) is written in text.",
+      "evidence": ".app-build/evidence/M1-3/a11y-labels-audit.txt"
+    },
+    {
+      "name": "polish",
+      "score": 3,
+      "why": "Crisp light and dark themes with no light-mode artifacts, clean band expansion/collapse, tabular alignment, and immediate sync between shade actions and Today.",
+      "evidence": ".app-build/evidence/M1-3/dark-today-scrolled.png"
+    }
+  ],
+  "console_errors": [
+    "E r.persist.debug: Invalid resource ID 0x00000000. (logged 4 times during restart/config changes without crash; see .app-build/evidence/M1-3/logcat-persist-errors.txt)"
+  ],
+  "unverified": [
+    "Notification audio output could not be heard directly on headless emulator; verified urgent channel importance=4 vs quiet channel importance=2 and SILENT flags via dumpsys notification.",
+    "Font scale 2.0 (F19, M3 scope) was not tested; tested 1.0 and 1.5 as required for M1."
+  ]
+}

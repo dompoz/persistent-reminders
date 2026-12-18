@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Persist: Tide Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#f6fafb;color:#0d3140;font-family:'Roboto Flex',Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.status{height:28px;display:flex;justify-content:space-between;padding:6px 20px;font-size:12px;color:#335562}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 4px}
+.icon{width:48px;height:48px;display:grid;place-items:center;border-radius:24px}
+.icon svg{width:24px;height:24px;stroke:#0d3140;fill:none;stroke-width:2}
+.date{text-align:center}
+.date b{display:block;font-size:22px;font-weight:500;letter-spacing:-.01em}
+.date span{font-size:13px;color:#4f6e7a}
+.legend{display:flex;gap:14px;padding:10px 20px 12px;font-size:12px;color:#4f6e7a;border-bottom:1px solid #d5e4ea}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.list{position:relative}
+.row{display:grid;grid-template-columns:58px 1fr 64px;align-items:center;min-height:72px;padding:0 20px 0 12px;border-bottom:1px solid #e2ecf0;gap:10px}
+.t{font-size:15px;font-weight:500;text-align:right;color:#0d3140}
+.name{font-size:16px;font-weight:500}
+.sub{font-size:13px;color:#4f6e7a;margin-top:2px}
+.gauge{display:flex;align-items:flex-end;gap:3px;height:36px;justify-self:end}
+.gauge s{display:block;width:16px;border-radius:2px;background:#e2ecf0;text-decoration:none}
+.g1{height:12px}.g2{height:24px}.g3{height:36px}
+.on1{background:#b9e6f5!important}.on2{background:#56c4e8!important}.on3{background:#1f86ab!important}
+.done .name,.done .t{color:#7d97a1}
+.done .sub{color:#2a7f5f}
+.done .gauge s{background:#e9f1f3!important}
+.missed .sub{color:#9a6a12}
+.now{position:absolute;left:0;right:0;height:0;border-top:2px solid #e0a33a}
+.now span{position:absolute;left:12px;top:-10px;background:#e0a33a;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px}
+.fab{position:absolute;right:16px;bottom:96px;width:56px;height:56px;border-radius:16px;background:#56c4e8;display:grid;place-items:center;box-shadow:0 3px 8px rgba(13,49,64,.25)}
+.fab svg{width:24px;height:24px;stroke:#0d3140;stroke-width:2.2;fill:none}
+nav{position:absolute;bottom:0;left:0;right:0;height:80px;background:#e9f3f6;display:flex;justify-content:space-around;padding-top:12px}
+nav div{text-align:center;font-size:12px;font-weight:500;color:#335562}
+nav .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center;margin:0 auto 4px}
+nav .act .pill{background:#b9e6f5}
+nav svg{width:22px;height:22px;stroke:#0d3140;fill:none;stroke-width:2}
+</style></head><body>
+<div class="status"><span>12:47</span><span>100%</span></div>
+<div class="bar">
+ <div class="icon"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+ <div class="date"><b>Today</b><span>Tuesday 15 December</span></div>
+ <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+</div>
+<div class="legend"><span><i style="background:#b9e6f5"></i>Quiet</span><span><i style="background:#56c4e8"></i>On unlock</span><span><i style="background:#1f86ab"></i>Every 5 min</span></div>
+<div class="list">
+ <div class="row done"><div class="t">04:00</div><div><div class="name">Weigh myself</div><div class="sub">Done at 07:12</div></div><div class="gauge"><s class="g2"></s></div></div>
+ <div class="row"><div class="t">04:00</div><div><div class="name">Take Lexapro</div><div class="sub">Popping on unlock since 12:00</div></div><div class="gauge"><s class="g1 on1"></s><s class="g2 on2"></s><s class="g3"></s></div></div>
+ <div class="row done"><div class="t">04:00</div><div><div class="name">Take Finasteride</div><div class="sub">Done at 12:31</div></div><div class="gauge"><s class="g1"></s><s class="g2"></s><s class="g3"></s></div></div>
+ <div class="row done"><div class="t">10:00</div><div><div class="name">Antibiotics</div><div class="sub">Done at 10:06</div></div><div class="gauge"><s class="g3"></s></div></div>
+ <div class="now" style="top:288px"><span>12:47</span></div>
+ <div class="row" style="margin-top:2px"><div class="t">16:00</div><div><div class="name">Antipyretic</div><div class="sub">Upcoming</div></div><div class="gauge"><s class="g3"></s></div></div>
+ <div class="row"><div class="t">17:00</div><div><div class="name">Bring laptop to Sam's</div><div class="sub">Upcoming</div></div><div class="gauge"><s class="g2"></s></div></div>
+ <div class="row"><div class="t">18:00</div><div><div class="name">Antibiotics</div><div class="sub">Upcoming</div></div><div class="gauge"><s class="g3"></s></div></div>
+</div>
+<div class="fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+<nav>
+ <div class="act"><div class="pill"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>Today</div>
+ <div><div class="pill"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></div>Tasks</div>
+ <div><div class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>Settings</div>
+</nav>
+</body></html>

@@ -1,0 +1,27 @@
+# Build outputs
+**/build/
+
+# Gradle caches and wrapper binaries
+gradle/wrapper/dists/
+gradle/caches/
+gradle/daemon/
+gradle/android/
+gradle/wrapper/gradle-wrapper.jar
+.gradle/
+
+# IDE
+.idea/
+*.iml
+
+# Kotlin/JVM artifacts
+.kotlin/
+*.hprof
+
+# Secrets and machine-specific config, never commit
+keystore.properties
+app/google-services.json
+*.jks
+local.properties
+
+# Orchestration evidence (screenshots, logs)
+.app-build/evidence/

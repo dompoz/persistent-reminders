@@ -1,0 +1,526 @@
+{
+  "evaluator": "gemini-4-neon",
+  "milestone": "M2",
+  "round": 2,
+  "viewports": [
+    "phone font 1.0",
+    "font 1.5",
+    "font 2.0",
+    "dark"
+  ],
+  "features": [
+    {
+      "id": "F7",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "An every-2-days task starting today appears on Today and on the day after tomorrow, not on tomorrow (via the day stepper)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-today-2.png"
+        },
+        {
+          "name": "An every-2-days task starting today appears on Today and on the day after tomorrow, not on tomorrow (via the day stepper)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-tomorrow-1.png"
+        },
+        {
+          "name": "An every-2-days task starting today appears on Today and on the day after tomorrow, not on tomorrow (via the day stepper)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-tomorrow-2.png"
+        },
+        {
+          "name": "An every-2-days task starting today appears on Today and on the day after tomorrow, not on tomorrow (via the day stepper)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-day-after-tomorrow-1.png"
+        },
+        {
+          "name": "A several-times-a-day task with 10:00, 16:00 and 22:00 shows three reminders on Today",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-today-2.png"
+        },
+        {
+          "name": "A several-times-a-day task with 10:00, 16:00 and 22:00 shows three reminders on Today",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-today-3.png"
+        },
+        {
+          "name": "A one-off task dated tomorrow appears only on tomorrow",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-today-1.png"
+        },
+        {
+          "name": "A one-off task dated tomorrow appears only on tomorrow",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-today-2.png"
+        },
+        {
+          "name": "A one-off task dated tomorrow appears only on tomorrow",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-tomorrow-1.png"
+        },
+        {
+          "name": "A one-off task dated tomorrow appears only on tomorrow",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-day-after-tomorrow-1.png"
+        },
+        {
+          "name": "A task with an end date yesterday creates no reminder today",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-tasks-list.png"
+        },
+        {
+          "name": "A task with an end date yesterday creates no reminder today",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-today-1.png"
+        },
+        {
+          "name": "A task with an end date yesterday creates no reminder today",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-today-2.png"
+        },
+        {
+          "name": "A task with an end date yesterday creates no reminder today",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f7-today-3.png"
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "With Show Later enabled, the notification has a Later action; tapping it removes the notification without marking done and it pops again on the next unlock",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-shade-later-snooze.png"
+        },
+        {
+          "name": "With Show Later enabled, the notification has a Later action; tapping it removes the notification without marking done and it pops again on the next unlock",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-after-later-notif.txt"
+        },
+        {
+          "name": "With Show Later enabled, the notification has a Later action; tapping it removes the notification without marking done and it pops again on the next unlock",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-f9-today-after-later-and-swipe.png"
+        },
+        {
+          "name": "With Show Later enabled, the notification has a Later action; tapping it removes the notification without marking done and it pops again on the next unlock",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-f9-unlock-after-later-and-swipe.txt"
+        },
+        {
+          "name": "Snooze on an Unlock notification (labelled with the duration) leaves a quiet 'Snoozed until HH:MM' entry and suppresses pop-ups on unlock during the snooze; Today shows the Snoozed status",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-shade-snoozed.png"
+        },
+        {
+          "name": "Snooze on an Unlock notification (labelled with the duration) leaves a quiet 'Snoozed until HH:MM' entry and suppresses pop-ups on unlock during the snooze; Today shows the Snoozed status",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-shade-snoozed-notif.txt"
+        },
+        {
+          "name": "Snooze on an Unlock notification (labelled with the duration) leaves a quiet 'Snoozed until HH:MM' entry and suppresses pop-ups on unlock during the snooze; Today shows the Snoozed status",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-f6-unlock-after-snooze-and-done.txt"
+        },
+        {
+          "name": "Snooze on an Unlock notification (labelled with the duration) leaves a quiet 'Snoozed until HH:MM' entry and suppresses pop-ups on unlock during the snooze; Today shows the Snoozed status",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-f11-f6-today-mid.png"
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Swiping away a reminder notification records 'Dismissed, not done' (visible in its history) and the next unlock pops it again",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-f9-today-after-later-and-swipe.png"
+        },
+        {
+          "name": "Swiping away a reminder notification records 'Dismissed, not done' (visible in its history) and the next unlock pops it again",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f9-detail-dismissed.png"
+        },
+        {
+          "name": "Swiping away a reminder notification records 'Dismissed, not done' (visible in its history) and the next unlock pops it again",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-f9-unlock-after-later-and-swipe.txt"
+        },
+        {
+          "name": "With 'Can't be swiped away' on, swiping the notification leaves it in the shade (it returns immediately, without a pop-up)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f9-nonswipeable-after-swipe.png"
+        },
+        {
+          "name": "With 'Can't be swiped away' on, swiping the notification leaves it in the shade (it returns immediately, without a pop-up)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f9-nonswipeable-check.txt"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Tapping a reminder on Today opens its detail with plan, current stage marked, and a timestamped event history",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/detail-light-1.0.png"
+        },
+        {
+          "name": "Tapping a reminder on Today opens its detail with plan, current stage marked, and a timestamped event history",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f9-detail-dismissed.png"
+        },
+        {
+          "name": "Skip marks it Skipped and removes its notification; Undo restores it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f10-after-skip.png"
+        },
+        {
+          "name": "Skip marks it Skipped and removes its notification; Undo restores it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f10-skip-notif-check.txt"
+        },
+        {
+          "name": "Skip marks it Skipped and removes its notification; Undo restores it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f10-after-undo-skip.png"
+        },
+        {
+          "name": "Undo on a done reminder returns it to Active (or its plan's status)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f10-done-detail.png"
+        },
+        {
+          "name": "Undo on a done reminder returns it to Active (or its plan's status)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f10-after-undo-done.png"
+        },
+        {
+          "name": "Undo on a done reminder returns it to Active (or its plan's status)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f10-today-after-undo-done.png"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "A reminder not done by the next day start shows as Missed on that day's history and its notification is gone",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f11-before-daystart-1550.png"
+        },
+        {
+          "name": "A reminder not done by the next day start shows as Missed on that day's history and its notification is gone",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f11-notifs-before-1550.txt"
+        },
+        {
+          "name": "A reminder not done by the next day start shows as Missed on that day's history and its notification is gone",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f11-notifs-after-1550.txt"
+        },
+        {
+          "name": "A reminder not done by the next day start shows as Missed on that day's history and its notification is gone",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f11-f12-yesterday-missed.png"
+        },
+        {
+          "name": "For a several-times-a-day task, the earlier dose becomes Missed when the next dose's first stage starts",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f11-dose-before-1600.png"
+        },
+        {
+          "name": "For a several-times-a-day task, the earlier dose becomes Missed when the next dose's first stage starts",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f8-f11-f6-today-mid.png"
+        },
+        {
+          "name": "For a several-times-a-day task, the earlier dose becomes Missed when the next dose's first stage starts",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f11-f6-today-bottom.png"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Previous/next day controls and a date picker on Today move between days; past days show final statuses",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f11-f12-yesterday-missed.png"
+        },
+        {
+          "name": "Previous/next day controls and a date picker on Today move between days; past days show final statuses",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/prev7-done-late-row.png"
+        },
+        {
+          "name": "Previous/next day controls and a date picker on Today move between days; past days show final statuses",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f12-datepicker.png"
+        },
+        {
+          "name": "Previous/next day controls and a date picker on Today move between days; past days show final statuses",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f12-jumped-fri18.png"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Pausing a task with an active reminder today marks it Skipped and removes its notification; the task shows under Paused",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f13-tasks-paused.png"
+        },
+        {
+          "name": "Pausing a task with an active reminder today marks it Skipped and removes its notification; the task shows under Paused",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f13-pause-notif-check.txt"
+        },
+        {
+          "name": "Pausing a task with an active reminder today marks it Skipped and removes its notification; the task shows under Paused",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f13-today-skipped.png"
+        },
+        {
+          "name": "Archiving moves the task under Archived; restoring returns it to active; deleting asks for confirmation and removes it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f13-tasks-archived-expanded.png"
+        },
+        {
+          "name": "Archiving moves the task under Archived; restoring returns it to active; deleting asks for confirmation and removes it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f13-tasks-restored.png"
+        },
+        {
+          "name": "Archiving moves the task under Archived; restoring returns it to active; deleting asks for confirmation and removes it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f13-delete-confirm.png"
+        },
+        {
+          "name": "Archiving moves the task under Archived; restoring returns it to active; deleting asks for confirmation and removes it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f13-after-delete.png"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Stage times out of order are refused with an inline message naming the stage",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f14-02-stage-order-error.png"
+        },
+        {
+          "name": "Stage times out of order are refused with an inline message naming the stage",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f14-08-offset-order-error.png"
+        },
+        {
+          "name": "Stage times out of order are refused with an inline message naming the stage",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f14-06-every-n-31.png"
+        },
+        {
+          "name": "Pressing Back with unsaved changes asks to discard or keep editing",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-2/f14-10-discard-dialog.png"
+        }
+      ]
+    }
+  ],
+  "previous_findings": [
+    {
+      "summary": "P1 (F14) Editor inline validation errors froze after first failed Save attempt",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M2-2/f14-01-empty-name.png, .app-build/evidence/M2-2/f14-02-stage-order-error.png, .app-build/evidence/M2-2/f14-03-interval-121.png, .app-build/evidence/M2-2/f14-04-interval-fixed.png, .app-build/evidence/M2-2/f14-05-ends-before-starts.png, .app-build/evidence/M2-2/f14-06-every-n-31.png, .app-build/evidence/M2-2/f14-07-several-1-time.png"
+    },
+    {
+      "summary": "P2 (F14) Stage order inline error did not explicitly name the stage",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M2-2/f14-02-stage-order-error.png, .app-build/evidence/M2-2/f14-08-offset-order-error.png"
+    },
+    {
+      "summary": "P2 (F8) Font scale 1.5 squeezed lead band Done button vertically into single letters ('D/o/n/e')",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M2-2/today-font-1.5.png, .app-build/evidence/M2-2/today-font-2.0.png"
+    },
+    {
+      "summary": "P2 (F10) Fixed 64dp time columns collided with adjacent text in Reminder detail sheet at font scale 1.5",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M2-2/detail-font-1.5.png, .app-build/evidence/M2-2/detail-font-2.0.png, .app-build/evidence/M2-2/detail-font-2.0-history.png"
+    },
+    {
+      "summary": "P2 (F10) Expanded compact band 'Details' button measured 47.0dp tall (< 48dp minimum)",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M2-2/prev5-expanded-details-bounds.png, .app-build/evidence/M2-2/a11y-today-expanded2.xml"
+    },
+    {
+      "summary": "P3 (F7) Row status stacked below task name instead of right-aligned (DESIGN.md updated to specify stacked layout)",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M2-2/f7-tomorrow-1.png, .app-build/evidence/M2-2/f11-f6-today-bottom.png"
+    },
+    {
+      "summary": "P3 (F9) Status text used 'Swiped away, not done' and 'Done late at HH:MM' omitting date instead of SPEC R2 wording",
+      "fixed": true,
+      "evidence": ".app-build/evidence/M2-2/f8-f9-today-after-later-and-swipe.png, .app-build/evidence/M2-2/f9-detail-dismissed.png, .app-build/evidence/M2-2/prev7-done-late-detail.png, .app-build/evidence/M2-2/prev7-done-late-row.png"
+    }
+  ],
+  "regression": [
+    {
+      "id": "F2",
+      "ok": true,
+      "evidence": ".app-build/evidence/M2-2/f2-regression-expand-band.png, .app-build/evidence/M2-2/f7-today-1.png, .app-build/evidence/M2-2/f7-today-2.png, .app-build/evidence/M2-2/f11-f6-today-bottom.png"
+    },
+    {
+      "id": "F4",
+      "ok": true,
+      "evidence": ".app-build/evidence/M2-2/f4-f8-unlock1.txt, .app-build/evidence/M2-2/f8-f9-unlock-after-later-and-swipe.txt, .app-build/evidence/M2-2/f4-watcher-present.txt"
+    },
+    {
+      "id": "F6",
+      "ok": true,
+      "evidence": ".app-build/evidence/M2-2/f6-shade-done-notif.txt, .app-build/evidence/M2-2/f8-f6-unlock-after-snooze-and-done.txt, .app-build/evidence/M2-2/f6-band-done-notif.txt, .app-build/evidence/M2-2/f6-today-after-band-done.png, .app-build/evidence/M2-2/f6-f10-done-section.png"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P2",
+      "feature": "F14",
+      "steps": "Set system font scale to 2.0 (`adb shell settings put system font_scale 2.0`), open Tasks -> Add task, scroll to Stage 1's style selector (`Quiet | Unlock | Repeat`), and select `Unlock` or `Repeat`.",
+      "expected": "All editor controls and labels remain readable without clipping or overlapping at 200% font scale (SPEC section 6).",
+      "actual": "Inside `SingleChoiceSegmentedButtonRow`, the selected segment's checkmark and label overflow the 1/3-width cell at font scale 2.0: when `Repeat` is selected, the trailing 't' overlaps/clips into the pill's right border and the checkmark crowds the left divider; when `Unlock` is selected, 'k' sits flush against the right divider with 0dp margin.",
+      "evidence": ".app-build/evidence/M2-2/editor-font-2.0-repeat-selected.png, .app-build/evidence/M2-2/editor-font-2.0-stages.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/editor/EditorScreen.kt:432-450"
+    },
+    {
+      "severity": "P3",
+      "feature": "F14",
+      "steps": "Open an existing recurring task for editing (e.g. a Several-times-a-day task), switch its schedule type to `Once`, pick yesterday's date (Mon 14 Dec 2026) in the Date picker, and tap Save.",
+      "expected": "SPEC 3.2 requires validation that a one-off date is not in the past when setting/changing a task to a past one-off date (as enforced on New task with 'Pick today or a later date').",
+      "actual": "Save succeeds without error and saves the task as `Once, Mon 14 Dec`, because `EditorValidation.validate` gates the past-date check on `isNew` instead of allowing only an unchanged existing past one-off date.",
+      "evidence": ".app-build/evidence/M2-2/f14-09-once-past-date.png, .app-build/evidence/M2-2/f14-09b-new-once-past-date.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/editor/EditorState.kt:101"
+    },
+    {
+      "severity": "P3",
+      "feature": "F10",
+      "steps": "Set system font scale to 2.0 and tap an active reminder on Today (e.g. Meditate) to open the reminder detail sheet, then inspect the Plan section.",
+      "expected": "The current stage label and its trailing 'Now' indicator retain clear horizontal spacing at 200% font scale.",
+      "actual": "There is no horizontal spacer between the weighted stage label Text and the trailing 'Now' Text, so at font scale 2.0 'On unlock' and 'Now' nearly touch ('On unlockNow').",
+      "evidence": ".app-build/evidence/M2-2/detail-font-2.0.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/today/ReminderSheet.kt:146-152"
+    }
+  ],
+  "rubric": [
+    {
+      "name": "hierarchy",
+      "score": 3,
+      "why": "Lead band anchors Today cleanly with compact bands below in strict priority order (pop-up, quiet, snoozed), Later today and Done sections separate clearly, Detail sheet structures Actions/Plan/History cleanly, and Tasks separates Active, Paused, and collapsible Archived cleanly.",
+      "evidence": ".app-build/evidence/M2-2/today-light-1.0.png, .app-build/evidence/M2-2/f8-f11-f6-today-mid.png, .app-build/evidence/M2-2/detail-light-1.0.png, .app-build/evidence/M2-2/f13-tasks-archived-expanded.png"
+    },
+    {
+      "name": "consistency with DESIGN.md",
+      "score": 3,
+      "why": "Static Next Sign palette in light and dark modes, full-bleed bands with 12% ink dividers, stacked time/name/status rows matching DESIGN.md, warm amber Missed badge (not red), muted Done rows with checkmark, and modal detail sheet align closely with DESIGN.md.",
+      "evidence": ".app-build/evidence/M2-2/today-dark.png, .app-build/evidence/M2-2/detail-dark.png, .app-build/evidence/M2-2/f11-f12-yesterday-missed.png, .app-build/evidence/M2-2/f11-f6-today-bottom.png"
+    },
+    {
+      "name": "states",
+      "score": 3,
+      "why": "Every reminder status (Upcoming, Active, Dismissed, not done, Snoozed until HH:MM, Done at HH:MM, Done late at HH:MM, date, Skipped, Missed), task lifecycle state (Active, Paused, Archived, Restored, Deleted), and repeated editor validation transitions work accurately on device.",
+      "evidence": ".app-build/evidence/M2-2/f14-06-every-n-31.png, .app-build/evidence/M2-2/f11-f6-today-bottom.png, .app-build/evidence/M2-2/prev7-done-late-detail.png, .app-build/evidence/M2-2/f13-tasks-paused.png"
+    },
+    {
+      "name": "font scaling",
+      "score": 2,
+      "why": "Today bands and rows plus the Detail sheet time columns now scale cleanly at 1.5x and 2.0x (fixing all round-1 1.5x regressions), but at 2.0x the Editor's 3-way stage style segmented button clips 'Repeat'/'Unlock' against its borders and the Detail sheet's 'Now' badge crowds 'On unlock'.",
+      "evidence": ".app-build/evidence/M2-2/today-font-2.0.png, .app-build/evidence/M2-2/detail-font-2.0-history.png, .app-build/evidence/M2-2/editor-font-2.0-repeat-selected.png, .app-build/evidence/M2-2/detail-font-2.0.png"
+    },
+    {
+      "name": "accessibility basics",
+      "score": 3,
+      "why": "All audited interactive controls on Today (including expanded band Details at 48.0dp), Tasks, and Editor top/form controls meet >=48dp touch targets and expose TalkBack labels; statuses are always written in text, never colour alone.",
+      "evidence": ".app-build/evidence/M2-2/a11y-today-expanded2.xml, .app-build/evidence/M2-2/a11y-tasks.xml, .app-build/evidence/M2-2/a11y-editor-top.xml, .app-build/evidence/M2-2/prev5-expanded-details-bounds.png"
+    },
+    {
+      "name": "polish",
+      "score": 2,
+      "why": "All round-1 defects are fixed, dark mode and dialogs are clean, and there are no crashes; minor rough edges remain in the 2.0x editor segmented button clipping, editing a task to a past one-off date, and tight spacing before 'Now' at 2.0x.",
+      "evidence": ".app-build/evidence/M2-2/editor-dark-stages.png, .app-build/evidence/M2-2/f14-10-discard-dialog.png, .app-build/evidence/M2-2/editor-font-2.0-repeat-selected.png"
+    }
+  ],
+  "console_errors": [],
+  "unverified": []
+}

@@ -1,0 +1,290 @@
+{
+  "evaluator": "gemini-4-neon",
+  "milestone": "M2",
+  "round": 1,
+  "viewports": [
+    "phone font 1.0",
+    "font 1.5",
+    "dark"
+  ],
+  "features": [
+    {
+      "id": "F7",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "An every-2-days task starting today appears on Today and on the day after tomorrow, not on tomorrow (via the day stepper)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f7-actual-today-top.png, .app-build/evidence/M2-1/f7-tomorrow-top.png, .app-build/evidence/M2-1/f7-day-after-tomorrow.png"
+        },
+        {
+          "name": "A several-times-a-day task with 10:00, 16:00 and 22:00 shows three reminders on Today",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f2-f7-today-scrolled.png"
+        },
+        {
+          "name": "A one-off task dated tomorrow appears only on tomorrow",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f7-tomorrow-top.png, .app-build/evidence/M2-1/f7-actual-today-top.png, .app-build/evidence/M2-1/f7-today-top.png"
+        },
+        {
+          "name": "A task with an end date yesterday creates no reminder today",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f7-actual-today-top.png, .app-build/evidence/M2-1/f7-actual-today-bottom.png"
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "With Show Later enabled, the notification has a Later action; tapping it removes the notification without marking done and it pops again on the next unlock",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f8-shade-later-snooze.png, .app-build/evidence/M2-1/f8-today-after-later.png, .app-build/evidence/M2-1/f8-history-later.png, .app-build/evidence/M2-1/f8-later-and-f4-unlock.txt"
+        },
+        {
+          "name": "Snooze on an Unlock notification (labelled with the duration) leaves a quiet 'Snoozed until HH:MM' entry and suppresses pop-ups on unlock during the snooze; Today shows the Snoozed status",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f8-shade-snoozed.png, .app-build/evidence/M2-1/f8-today-snoozed.png, .app-build/evidence/M2-1/f8-snooze-no-popup-on-unlock.txt"
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Swiping away a reminder notification records 'Dismissed, not done' (visible in its history) and the next unlock pops it again",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f9-today-after-swipe.png, .app-build/evidence/M2-1/f9-history-swiped-scrolled.png, .app-build/evidence/M2-1/f9-swipe-unlock-poll.txt"
+        },
+        {
+          "name": "With 'Can't be swiped away' on, swiping the notification leaves it in the shade (it returns immediately, without a pop-up)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f9-nonswipeable-shade.png, .app-build/evidence/M2-1/f9-nonswipeable-check.txt"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Tapping a reminder on Today opens its detail with plan, current stage marked, and a timestamped event history",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f10-detail-active.png"
+        },
+        {
+          "name": "Skip marks it Skipped and removes its notification; Undo restores it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f10-after-skip.png, .app-build/evidence/M2-1/f10-after-undo-skip.png"
+        },
+        {
+          "name": "Undo on a done reminder returns it to Active (or its plan's status)",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f10-done-section.png, .app-build/evidence/M2-1/f10-done-detail.png, .app-build/evidence/M2-1/f10-after-undo-done.png"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "A reminder not done by the next day start shows as Missed on that day's history and its notification is gone",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f11-monday14-before-cutoff.png, .app-build/evidence/M2-1/f11-f12-yesterday-missed.png"
+        },
+        {
+          "name": "For a several-times-a-day task, the earlier dose becomes Missed when the next dose's first stage starts",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f11-dose-before-1515.png, .app-build/evidence/M2-1/f11-dose-missed-after-1515.png"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Previous/next day controls and a date picker on Today move between days; past days show final statuses",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f11-f12-yesterday-missed.png, .app-build/evidence/M2-1/f12-datepicker.png, .app-build/evidence/M2-1/f12-jumped-fri18.png"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Pausing a task with an active reminder today marks it Skipped and removes its notification; the task shows under Paused",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f13-tasks-paused.png, .app-build/evidence/M2-1/f13-today-skipped.png"
+        },
+        {
+          "name": "Archiving moves the task under Archived; restoring returns it to active; deleting asks for confirmation and removes it",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f13-tasks-archived-expanded.png, .app-build/evidence/M2-1/f13-restored-active.png, .app-build/evidence/M2-1/f13-delete-confirm.png, .app-build/evidence/M2-1/f13-after-delete.png"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "result": "fail",
+      "assertions": [
+        {
+          "name": "Stage times out of order are refused with an inline message naming the stage",
+          "ran": true,
+          "passed": false,
+          "evidence": ".app-build/evidence/M2-1/f14-stage-order-error.png, .app-build/evidence/M2-1/f14-every-n-31-after-save.png, .app-build/evidence/M2-1/bug-stale-errors-n0.png"
+        },
+        {
+          "name": "Pressing Back with unsaved changes asks to discard or keep editing",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M2-1/f14-discard-dialog.png"
+        }
+      ]
+    }
+  ],
+  "regression": [
+    {
+      "id": "F2",
+      "ok": true,
+      "evidence": ".app-build/evidence/M2-1/f2-regression-expand-band.png, .app-build/evidence/M2-1/f2-f7-today-scrolled.png"
+    },
+    {
+      "id": "F4",
+      "ok": true,
+      "evidence": ".app-build/evidence/M2-1/f8-later-and-f4-unlock.txt, .app-build/evidence/M2-1/f6-today-after-shade-done.png"
+    },
+    {
+      "id": "F6",
+      "ok": true,
+      "evidence": ".app-build/evidence/M2-1/f6-today-after-shade-done.png, .app-build/evidence/M2-1/f6-today-band-done.png"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P1",
+      "feature": "F14",
+      "steps": "Open task editor; trigger an inline validation error and tap Save (e.g. set Ends earlier than Starts -> Save -> 'The end date is before the start date' appears). Then tap Clear on Ends (Ends becomes 'Never'), switch to 'Every few days', enter 31 (or 0) days, and tap Save. Also reproduced by triggering 'Repeat every 1 to 120 minutes' with 121 and fixing the interval to 10.",
+      "expected": "Cleared errors disappear and newly invalid fields display their inline validation error when Save is tapped (SPEC 3.2).",
+      "actual": "Inline errors freeze at the first failed Save attempt: 'The end date is before the start date' remains displayed in red under 'Ends: Never', and entering 31 or 0 days shows NO inline error even after tapping Save (which silently refuses to save). Similarly, fixing Repeat interval from 121 to 10 leaves 'Repeat every 1 to 120 minutes' stuck in red. Root cause: EditorScreen calls vm.errors() in the outer composable scope reading _state.value directly instead of Compose state `s`, which is only read inside the inner Scaffold content lambda, so editing fields never recomposes the outer scope where `errors` is computed.",
+      "evidence": ".app-build/evidence/M2-1/f14-every-n-31-after-save.png, .app-build/evidence/M2-1/bug-stale-errors-n0.png, .app-build/evidence/M2-1/f14-interval-121.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/editor/EditorScreen.kt:89"
+    },
+    {
+      "severity": "P2",
+      "feature": "F14",
+      "steps": "In New task, set Stage 1 start time to 14:00, add Stage 2, set Stage 2 start time to 12:00, and tap Save.",
+      "expected": "Refused with an inline message explicitly naming which stage is out of order (SPEC P4 'says which stage is out of order', F14 criterion 'inline message naming the stage', e.g. 'Stage 2 must start later than Stage 1').",
+      "actual": "Save is refused and shows 'Must start later than the stage above (the day runs from day start)' under Stage 2, which does not name the stage in the message text.",
+      "evidence": ".app-build/evidence/M2-1/f14-stage-order-error.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/editor/EditorState.kt:117-120"
+    },
+    {
+      "severity": "P2",
+      "feature": "F8",
+      "steps": "Set system font scale to 1.5 (`adb shell settings put system font_scale 1.5`) and open Today when the lead band reminder has both Snooze and Show Later enabled (e.g. Meditate at Unlock stage).",
+      "expected": "Lead band action buttons remain readable and wrap cleanly without breaking words into single-letter columns (SPEC section 6: layouts usable up to 200% font scale).",
+      "actual": "The Done button in BandActions is squeezed horizontally by `Modifier.weight(1f)` inside a single non-wrapping Row alongside 'Snooze 1 h' and 'Later', forcing 'Done' to wrap vertically one letter per line ('D / o / n / e').",
+      "evidence": ".app-build/evidence/M2-1/today-font-1.5.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/today/TodayScreen.kt:221-250"
+    },
+    {
+      "severity": "P2",
+      "feature": "F10",
+      "steps": "Set system font scale to 1.5 and tap an active reminder on Today (e.g. Meditate) to open the reminder detail sheet.",
+      "expected": "Timestamps and event/stage descriptions maintain clear horizontal separation at larger font scales (SPEC section 6).",
+      "actual": "Fixed `Modifier.width(64.dp)` time columns collide with adjacent text at font scale 1.5: in History, '15:00' touches 'Stage 2 started: On unlock' with zero gap ('15:00Stage 2 started'), and Plan times are cramped against stage labels.",
+      "evidence": ".app-build/evidence/M2-1/detail-font-1.5.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/today/ReminderSheet.kt:143,169"
+    },
+    {
+      "severity": "P2",
+      "feature": "F10",
+      "steps": "On Today at font scale 1.0, tap a compact band (e.g. Take Finasteride) to expand it and inspect the 'Details' button bounds via uiautomator.",
+      "expected": "All interactive controls have touch targets at least 48dp (144px at 480dpi) per SPEC section 6 and DESIGN.md.",
+      "actual": "The 'Details' TextButton measures 205x141px (68.3x47.0dp), 1dp below the 48dp minimum height.",
+      "evidence": ".app-build/evidence/M2-1/f2-regression-expand-band.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/today/TodayScreen.kt:295-297"
+    },
+    {
+      "severity": "P3",
+      "feature": "F7",
+      "steps": "View 'Later today', 'Scheduled', and 'Done' reminder rows on Today (and past/future days).",
+      "expected": "DESIGN.md specifies 'Row: big time left (64dp column), name, status text right-aligned.'",
+      "actual": "Status text ('Upcoming', 'Done at HH:MM', 'Missed') is stacked below the task name left-aligned instead of right-aligned.",
+      "evidence": ".app-build/evidence/M2-1/f2-f7-today-scrolled.png, .app-build/evidence/M2-1/f11-f12-yesterday-missed.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/today/TodayScreen.kt:338-364"
+    },
+    {
+      "severity": "P3",
+      "feature": "F9",
+      "steps": "Swipe away a reminder notification and inspect Today and its detail sheet history; also mark a Missed reminder from Yesterday as done ('Mark done') and inspect its status.",
+      "expected": "SPEC R2 labels these statuses 'Dismissed, not done' and 'Done late at HH:MM, date'.",
+      "actual": "UI displays 'Swiped away, not done' (matching SPEC R8 wording 'swiped away' rather than R2 'Dismissed, not done') and 'Done late at 15:10' without the date.",
+      "evidence": ".app-build/evidence/M2-1/f9-today-after-swipe.png, .app-build/evidence/M2-1/f9-history-swiped-scrolled.png, .app-build/evidence/M2-1/f10-done-late.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/today/TodayModel.kt:55-58"
+    }
+  ],
+  "rubric": [
+    {
+      "name": "hierarchy",
+      "score": 3,
+      "why": "Lead band dominates Today cleanly, compact bands stack underneath and expand in place, detail sheet separates Actions/Plan/History clearly with headings, and Tasks separates Active, Paused, and collapsible Archived cleanly.",
+      "evidence": ".app-build/evidence/M2-1/00-initial-today.png, .app-build/evidence/M2-1/f10-detail-active.png, .app-build/evidence/M2-1/f13-tasks-archived-expanded.png"
+    },
+    {
+      "name": "consistency with DESIGN.md",
+      "score": 2,
+      "why": "Palette, Next Sign bands, warm amber Missed badge (not red), muted Done rows with checkmark, dark mode tokens, and modal detail sheet match DESIGN.md closely; minor deviations are row status stacked below name instead of right-aligned, and dark-mode pictogram squares blending into dark sheet surface.",
+      "evidence": ".app-build/evidence/M2-1/f11-f12-yesterday-missed.png, .app-build/evidence/M2-1/detail-dark.png, .app-build/evidence/M2-1/f2-f7-today-scrolled.png"
+    },
+    {
+      "name": "states",
+      "score": 2,
+      "why": "Reminder lifecycle states (Upcoming, Active, Snoozed, Swiped away, Done, Done late, Skipped, Missed) and task states (Active, Paused, Archived, Deleted) transition accurately with proper notification updates, but editor validation state freezes after the first failed Save due to stale Compose reads.",
+      "evidence": ".app-build/evidence/M2-1/f11-dose-missed-after-1515.png, .app-build/evidence/M2-1/f8-today-snoozed.png, .app-build/evidence/M2-1/bug-stale-errors-n0.png"
+    },
+    {
+      "name": "font scaling",
+      "score": 1,
+      "why": "The editor scales cleanly at 1.5x, but the Today lead band breaks 'Done' vertically into single letters ('D/o/n/e') when Snooze and Later are present, and the detail sheet's fixed 64dp time columns collide with history text ('15:00Stage 2 started').",
+      "evidence": ".app-build/evidence/M2-1/today-font-1.5.png, .app-build/evidence/M2-1/detail-font-1.5.png, .app-build/evidence/M2-1/editor-font-1.5-top.png"
+    },
+    {
+      "name": "accessibility basics",
+      "score": 2,
+      "why": "All audited interactive controls on Today, Detail sheet, and Editor have TalkBack labels, status is always conveyed in words (never colour alone), and nearly all touch targets meet >=48dp (including chip remove icons), except the expanded band 'Details' button at 47.0dp height.",
+      "evidence": ".app-build/evidence/M2-1/f2-regression-expand-band.png, .app-build/evidence/M2-1/detail-light-1.0.png, .app-build/evidence/M2-1/editor-light-1.0.png"
+    },
+    {
+      "name": "polish",
+      "score": 2,
+      "why": "Dark mode, animations, dialogs, and notification flows feel coherent and crash-free, held back by stale validation messages after editing, non-stage-naming order error copy, and minor SPEC R2 wording omissions.",
+      "evidence": ".app-build/evidence/M2-1/editor-dark-top.png, .app-build/evidence/M2-1/f13-delete-confirm.png, .app-build/evidence/M2-1/f14-stage-order-error.png"
+    }
+  ],
+  "console_errors": [],
+  "unverified": []
+}

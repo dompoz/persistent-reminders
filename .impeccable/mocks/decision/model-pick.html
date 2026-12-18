@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Persist: Pill Organiser</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#f4f8fa;color:#123040;font-family:'Roboto Flex',Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.status{height:28px;display:flex;justify-content:space-between;padding:6px 20px;font-size:12px;color:#3a5664}
+h1{font-size:28px;font-weight:500;padding:12px 20px 2px;letter-spacing:-.015em}
+.d{font-size:14px;color:#566f7b;padding:0 20px 14px}
+.box{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 18px}
+.c{height:96px;border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid #9fd8ec;background:#d6eff8}
+.c b{font-size:13px;font-weight:700}
+.c span{font-size:12px;color:#2f5566}
+.c.open{background:#56c4e8;border-color:#56c4e8}
+.c.open span{color:#0b2733}
+.c.closed{background:#fff;border-color:#c9d7dd}
+.c.closed b,.c.closed span{color:#7a8a93}
+.lid{height:6px;border-radius:3px;background:#123040;opacity:.85}
+.c.closed .lid{background:#9aa9b0}
+.c:not(.closed) .lid{opacity:0}
+h2{font-size:14px;font-weight:700;color:#566f7b;padding:14px 20px 6px;letter-spacing:.01em}
+.r{display:flex;align-items:center;gap:14px;min-height:64px;padding:0 20px}
+.dot{width:24px;height:24px;border-radius:12px;border:2px solid #56c4e8;flex:none}
+.dot.f{background:#56c4e8;display:grid;place-items:center}
+.dot.f svg{width:14px;height:14px;stroke:#0b2733;stroke-width:3;fill:none}
+.dot.g{border-color:#b7c4ca}
+.n{font-size:16px;font-weight:500}
+.s{font-size:13px;color:#566f7b}
+.r.dn .n{color:#7a8a93}
+.fab{position:absolute;right:16px;bottom:96px;height:56px;padding:0 20px;border-radius:16px;background:#56c4e8;display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;box-shadow:0 3px 8px rgba(18,48,64,.22)}
+.fab svg{width:22px;height:22px;stroke:#0b2733;stroke-width:2.2;fill:none}
+nav{position:absolute;bottom:0;left:0;right:0;height:80px;background:#e8f1f4;display:flex;justify-content:space-around;padding-top:12px}
+nav div{text-align:center;font-size:12px;font-weight:500;color:#3a5664}
+nav .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center;margin:0 auto 4px}
+nav .act .pill{background:#bfe7f6}
+nav svg{width:22px;height:22px;stroke:#123040;fill:none;stroke-width:2}
+</style></head><body>
+<div class="status"><span>12:47</span><span>100%</span></div>
+<h1>Today</h1><div class="d">Tuesday 15 December · 3 of 8 done</div>
+<div class="box">
+ <div class="c closed"><div class="lid"></div><div><b>Weigh</b><br><span>07:12</span></div></div>
+ <div class="c open"><div class="lid"></div><div><b>Lexapro</b><br><span>Due</span></div></div>
+ <div class="c closed"><div class="lid"></div><div><b>Finast.</b><br><span>12:31</span></div></div>
+ <div class="c"><div class="lid"></div><div><b>Antipyr.</b><br><span>16:00</span></div></div>
+</div>
+<h2>Morning</h2>
+<div class="r dn"><div class="dot f"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><div class="n">Weigh myself</div><div class="s">Done at 07:12</div></div></div>
+<div class="r dn"><div class="dot f"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><div class="n">Antibiotics</div><div class="s">10:00 · Done at 10:06</div></div></div>
+<h2>Afternoon</h2>
+<div class="r"><div class="dot"></div><div><div class="n">Take Lexapro</div><div class="s">Pops on every unlock · every 5 min from 14:00</div></div></div>
+<div class="r dn"><div class="dot f"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><div class="n">Take Finasteride</div><div class="s">Done at 12:31</div></div></div>
+<div class="r"><div class="dot g"></div><div><div class="n">Antipyretic</div><div class="s">16:00 · Upcoming</div></div></div>
+<h2>Evening</h2>
+<div class="r"><div class="dot g"></div><div><div class="n">Bring laptop to Sam's</div><div class="s">17:00 · Upcoming</div></div></div>
+<div class="fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Task</div>
+<nav>
+ <div class="act"><div class="pill"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16"/></svg></div>Today</div>
+ <div><div class="pill"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></div>Tasks</div>
+ <div><div class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>Settings</div>
+</nav>
+</body></html>

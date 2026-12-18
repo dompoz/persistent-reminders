@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Bindii</string>
+    <string name="fgs_special_use">Shows a reminder pop-up each time the user unlocks the phone, and repeats it every few minutes while the screen stays on, until the user marks the reminder done. Runs only while a reminder the user scheduled with an unlock stage is outstanding. Unlock events can only be received while the app process is running.</string>
+</resources>

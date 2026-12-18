@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Persist: Departures Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#eef3f5;color:#10171b;font-family:'Roboto Condensed',Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.board{background:#10171b;color:#eef3f5;padding:34px 20px 18px}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.top b{font-size:15px;font-weight:700;letter-spacing:.08em;color:#56c4e8}
+.clock{font-size:44px;font-weight:700;letter-spacing:.02em}
+.sub{font-size:14px;color:#9fb1b8;margin-top:2px}
+.head{display:grid;grid-template-columns:62px 1fr 96px;padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#5d7079;border-bottom:1px solid #c9d6db}
+.row{display:grid;grid-template-columns:62px 1fr 96px;align-items:center;min-height:62px;padding:0 16px;border-bottom:1px solid #d8e2e6}
+.tm{font-size:19px;font-weight:700}
+.nm{font-size:18px;font-weight:500}
+.st{font-size:13px;color:#5d7079}
+.badge{justify-self:end;font-size:13px;font-weight:700;letter-spacing:.06em;padding:6px 8px;border-radius:4px;text-align:center;min-width:88px}
+.on{background:#56c4e8;color:#0b2129}
+.ok{background:#dfe8eb;color:#4e6570}
+.late{background:#f5dfb3;color:#6c4708}
+.miss{background:#f1d6d2;color:#7c2a20}
+.up{background:transparent;color:#4e6570;border:1px solid #b9c8ce}
+.dim .tm,.dim .nm{color:#8597a0}
+nav{position:absolute;bottom:0;left:0;right:0;height:80px;background:#10171b;display:flex;justify-content:space-around;padding-top:14px}
+nav div{text-align:center;font-size:13px;font-weight:500;color:#9fb1b8;letter-spacing:.04em}
+nav .act{color:#56c4e8}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;display:block;margin:0 auto 6px}
+.fab{position:absolute;right:16px;bottom:96px;width:56px;height:56px;border-radius:16px;background:#56c4e8;display:grid;place-items:center}
+.fab svg{width:24px;height:24px;stroke:#0b2129;stroke-width:2.4;fill:none}
+</style></head><body>
+<div class="board">
+ <div class="top"><b>PERSIST · TODAY</b><span class="sub">Tue 15 Dec</span></div>
+ <div class="clock">12:47</div>
+ <div class="sub">1 active · 1 snoozed · 3 done</div>
+</div>
+<div class="head"><span>TIME</span><span>TASK</span><span style="text-align:right">STATUS</span></div>
+<div class="row dim"><span class="tm">04:00</span><div><div class="nm">Weigh myself</div><div class="st">On unlock</div></div><span class="badge ok">DONE 07:12</span></div>
+<div class="row"><span class="tm">04:00</span><div><div class="nm">Take Lexapro</div><div class="st">On unlock · 5 min from 14:00</div></div><span class="badge on">ACTIVE</span></div>
+<div class="row dim"><span class="tm">04:00</span><div><div class="nm">Take Finasteride</div><div class="st">On unlock</div></div><span class="badge ok">DONE 12:31</span></div>
+<div class="row"><span class="tm">04:00</span><div><div class="nm">Meditate</div><div class="st">On unlock from 15:00</div></div><span class="badge late">SNZ TO 13:40</span></div>
+<div class="row dim"><span class="tm">10:00</span><div><div class="nm">Antibiotics</div><div class="st">Every 5 min</div></div><span class="badge ok">DONE 10:06</span></div>
+<div class="row"><span class="tm">16:00</span><div><div class="nm">Antipyretic</div><div class="st">Every 5 min</div></div><span class="badge up">16:00</span></div>
+<div class="row"><span class="tm">17:00</span><div><div class="nm">Bring laptop</div><div class="st">On unlock</div></div><span class="badge up">17:00</span></div>
+<div class="fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+<nav>
+ <div class="act"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16"/></svg>TODAY</div>
+ <div><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>TASKS</div>
+ <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>SETTINGS</div>
+</nav>
+</body></html>

@@ -1,0 +1,320 @@
+{
+  "evaluator": "gemini-4-neon",
+  "milestone": "M3",
+  "round": 1,
+  "viewports": [
+    "phone font 1.0",
+    "font 2.0",
+    "dark"
+  ],
+  "features": [
+    {
+      "id": "F15",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "Settings shows day start (default 04:00) and snooze duration (default 1 h); changing snooze to 30 min changes the notification's Snooze label to 'Snooze 30 min'",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f15-settings-default.png"
+        },
+        {
+          "name": "Settings shows day start (default 04:00) and snooze duration (default 1 h); changing snooze to 30 min changes the notification's Snooze label to 'Snooze 30 min'",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f15-shade-snooze-30m.png"
+        },
+        {
+          "name": "Settings shows day start (default 04:00) and snooze duration (default 1 h); changing snooze to 30 min changes the notification's Snooze label to 'Snooze 30 min'",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f15-f4-unlock-snooze30.txt"
+        },
+        {
+          "name": "Settings shows the app version and opens the setup checklist",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f15-settings-bottom-version.png"
+        },
+        {
+          "name": "Settings shows the app version and opens the setup checklist",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f15-settings-opens-setup.png"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "On first launch after install, the setup checklist appears with notifications, precise alarms, battery optimisation, Sony power saving, and Do Not Disturb items, each with its state",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f16-first-launch-top.png"
+        },
+        {
+          "name": "On first launch after install, the setup checklist appears with notifications, precise alarms, battery optimisation, Sony power saving, and Do Not Disturb items, each with its state",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f16-first-launch-bottom.png"
+        },
+        {
+          "name": "Revoking notification permission makes a banner appear on Today linking to setup",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f16-banner-notif-revoked.png"
+        },
+        {
+          "name": "Revoking notification permission makes a banner appear on Today linking to setup",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f16-fix-opens-setup.png"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "result": "fail",
+      "assertions": [
+        {
+          "name": "After an emulator reboot, an active Unlock reminder still pops on the first unlock",
+          "ran": true,
+          "passed": false,
+          "evidence": ".app-build/evidence/M3-1/f17-post-boot-detail.txt"
+        },
+        {
+          "name": "After an emulator reboot, an active Unlock reminder still pops on the first unlock",
+          "ran": true,
+          "passed": false,
+          "evidence": ".app-build/evidence/M3-1/f17-after-reboot-unlock.txt"
+        },
+        {
+          "name": "After an emulator reboot, an active Unlock reminder still pops on the first unlock",
+          "ran": true,
+          "passed": false,
+          "evidence": ".app-build/evidence/M3-1/f17-logcat.txt"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "In the debug build, Settings offers 'Load sample tasks' which creates the nine example tasks from HANDOVER.md section 3.5",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f18-after-load-sample-1.png"
+        },
+        {
+          "name": "In the debug build, Settings offers 'Load sample tasks' which creates the nine example tasks from HANDOVER.md section 3.5",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f18-tasks-top.png"
+        },
+        {
+          "name": "In the debug build, Settings offers 'Load sample tasks' which creates the nine example tasks from HANDOVER.md section 3.5",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f18-tasks-bottom.png"
+        },
+        {
+          "name": "In the debug build, Settings offers 'Load sample tasks' which creates the nine example tasks from HANDOVER.md section 3.5",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f18-load-twice-settings-dump.txt"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "In dark mode Today, Tasks, Settings and the editor render with legible text and no light-mode artifacts",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-dark-today-top.png"
+        },
+        {
+          "name": "In dark mode Today, Tasks, Settings and the editor render with legible text and no light-mode artifacts",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-dark-tasks.png"
+        },
+        {
+          "name": "In dark mode Today, Tasks, Settings and the editor render with legible text and no light-mode artifacts",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-dark-settings.png"
+        },
+        {
+          "name": "In dark mode Today, Tasks, Settings and the editor render with legible text and no light-mode artifacts",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-dark-editor-top.png"
+        },
+        {
+          "name": "At font scale 2.0 no text on Today or the editor is clipped or overlapping",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-font20-today-top.png"
+        },
+        {
+          "name": "At font scale 2.0 no text on Today or the editor is clipped or overlapping",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-font20-today-bottom.png"
+        },
+        {
+          "name": "At font scale 2.0 no text on Today or the editor is clipped or overlapping",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-font20-editor-mid1.png"
+        },
+        {
+          "name": "At font scale 2.0 no text on Today or the editor is clipped or overlapping",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-font20-editor-mid2.png"
+        },
+        {
+          "name": "Every interactive element on Today and Tasks has a TalkBack label (content description or text) and is at least 48dp",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-a11y-audit.txt"
+        },
+        {
+          "name": "Every interactive element on Today and Tasks has a TalkBack label (content description or text) and is at least 48dp",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f19-a11y-audit-extra.txt"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "result": "pass",
+      "assertions": [
+        {
+          "name": "With no tasks, Today shows 'Nothing scheduled' with an add-task button, and Tasks shows an explanation with 'Add task'",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f20-today-empty-granted.png"
+        },
+        {
+          "name": "With no tasks, Today shows 'Nothing scheduled' with an add-task button, and Tasks shows an explanation with 'Add task'",
+          "ran": true,
+          "passed": true,
+          "evidence": ".app-build/evidence/M3-1/f20-tasks-empty.png"
+        }
+      ]
+    }
+  ],
+  "regression": [
+    {
+      "id": "F4",
+      "ok": true,
+      "evidence": ".app-build/evidence/M3-1/f15-f4-unlock-snooze30.txt"
+    },
+    {
+      "id": "F8",
+      "ok": true,
+      "evidence": ".app-build/evidence/M3-1/f8-snooze-check.txt"
+    },
+    {
+      "id": "F14",
+      "ok": true,
+      "evidence": ".app-build/evidence/M3-1/f14-stage-order-error.png"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P1",
+      "feature": "F17",
+      "steps": "Load sample tasks so active Unlock reminders (Meditate id=3, Weigh myself id=4) and Unlock+interval reminders exist; run adb reboot; wait >90s after sys.boot_completed=1; unlock with PIN 1234 and inspect SystemUI HeadsUpManager/VisualInterruptionDecisionProvider logs.",
+      "expected": "Active Unlock reminders (Meditate, Weigh myself) pop as heads-up notifications on the first unlock after reboot.",
+      "actual": "On a PIN-locked device (Direct Boot), BOOT_COMPLETED is delivered only after the user unlocks (16:34:03.991). SystemReceiver runs engine.reconcile(Trigger.BOOT), which only pops Trigger.UNLOCK or overdue UNLOCK_INTERVAL reminders. Repeat reminders (id=1,2,5) popped due to elapsed interval, but pure Unlock reminders (Meditate id=3 and Weigh myself id=4) were posted silently (ONLY_ALERT_ONCE|SILENT, 'PEEK suppressed: notification isSilent') and did not pop until a second lock/unlock cycle.",
+      "evidence": ".app-build/evidence/M3-1/f17-post-boot-detail.txt",
+      "where": "app/src/main/java/com/pinktakhyper/persist/engine/ReminderEngine.kt:159-168; app/src/main/java/com/pinktakhyper/persist/engine/Receivers.kt:71"
+    },
+    {
+      "severity": "P2",
+      "feature": "F15",
+      "steps": "With the 9 sample tasks loaded at 16:19 on Tue 15 Dec (6 active notifications + Watching for unlock running), open Settings > Day start, change day start from 04:00 to 23:00, tap OK, view Today and Tomorrow, and inspect dumpsys notification.",
+      "expected": "Per SPEC R7, changing day start applies at once to unfinished reminders: Tue 15 Dec's reminders move to Upcoming starting at 23:00, their stale active notifications are cancelled, and the Watching for unlock service stops since no reminder is currently in an Unlock stage.",
+      "actual": "Today switches to Mon 14 Dec ('Nothing scheduled') and Tomorrow (Tue 15 Dec) shows all reminders as Upcoming at 23:00, yet all 6 old notifications (including 'Pops on every unlock since 04:00') and the 'Watching for unlock' foreground service remain active in the shade because reconcileLocked only materialises today and today-1 (missing today+1 where Tue 15 Dec's open DB rows now live) and skips cancelling notifications when currentStageIndex < 0.",
+      "evidence": ".app-build/evidence/M3-1/bug-daystart-2300-stale-notifs.txt",
+      "where": "app/src/main/java/com/pinktakhyper/persist/engine/ReminderEngine.kt:112-113,140"
+    },
+    {
+      "severity": "P2",
+      "feature": "F16",
+      "steps": "Open Setup checklist (first launch or Settings > Setup checklist), scroll to 'Sony power saving exception', tap the text \"I've done this\" and inspect uiautomator XML.",
+      "expected": "Per SPEC section 6 ('TalkBack labels on all controls'), the Sony checkbox has an accessible label and its row/label toggles the checkbox when tapped.",
+      "actual": "The CheckBox node has empty text='' and content-desc='' with no merged descendants; tapping the adjacent \"I've done this\" TextView does not toggle the checkbox.",
+      "evidence": ".app-build/evidence/M3-1/f19-a11y-audit.txt",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/setup/SetupScreen.kt:207-210"
+    },
+    {
+      "severity": "P3",
+      "feature": "F19",
+      "steps": "Set adb shell settings put system font_scale 2.0, open Tasks > Take Finasteride, scroll to Stage 3 ('Repeat every [5] min').",
+      "expected": "Unit label 'min' stays intact on one line without mid-word wrapping.",
+      "actual": "Because 'Repeat every', the NumberField, and 'min' sit in a single non-wrapping Row, 'min' breaks mid-word across two lines ('mi' / 'n'). Text is not clipped or overlapping.",
+      "evidence": ".app-build/evidence/M3-1/f19-font20-editor-mid2.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/editor/EditorScreen.kt:497-509"
+    },
+    {
+      "severity": "P3",
+      "feature": "F16",
+      "steps": "Open Setup checklist at font scale 1.0 and scroll through items 3-5.",
+      "expected": "Consistent button copy across items and single-line checkbox label.",
+      "actual": "Battery and Do Not Disturb buttons say 'Open setting' (singular) while Sony power saving says 'Open settings' (plural), and \"I've done this\" wraps onto two lines even at font scale 1.0.",
+      "evidence": ".app-build/evidence/M3-1/f16-first-launch-mid.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/ui/setup/SetupScreen.kt:187,206-209"
+    }
+  ],
+  "rubric": [
+    {
+      "name": "hierarchy",
+      "score": 3,
+      "why": "Lead band anchors Today clearly; compact bands, Later today, Tasks, Settings, Setup, and Editor maintain clear visual hierarchy across light, dark, and 2.0x font scale.",
+      "evidence": ".app-build/evidence/M3-1/f19-light-today.png"
+    },
+    {
+      "name": "consistency with DESIGN.md",
+      "score": 3,
+      "why": "Static Next Sign light and dark palettes, full-bleed square bands, no card lists or row shadows, tabular times, warm tertiary accents, bottom navigation, and Tasks-only FAB follow DESIGN.md closely.",
+      "evidence": ".app-build/evidence/M3-1/f19-dark-today-top.png"
+    },
+    {
+      "name": "states",
+      "score": 2,
+      "why": "Empty states, permission banners (both notifications and exact alarms), snoozed state, and sample seeding work well, but reboot fails to pop Unlock reminders on first unlock and changing day start to 23:00 leaves stale notifications and watcher active.",
+      "evidence": ".app-build/evidence/M3-1/bug-daystart-2300-stale-notifs.txt"
+    },
+    {
+      "name": "font scaling",
+      "score": 2,
+      "why": "Today, Tasks, Settings, and Editor reflow cleanly at 2.0x font scale with zero clipping or overlap; minor mid-word wrap ('mi'/'n') on the editor interval unit.",
+      "evidence": ".app-build/evidence/M3-1/f19-font20-today-top.png"
+    },
+    {
+      "name": "accessibility basics",
+      "score": 2,
+      "why": "All interactive controls on Today, Tasks, Settings, Editor, and Detail sheet meet >= 48dp (144px) and have TalkBack labels, but Setup checklist's Sony checkbox has no TalkBack label and is not merged with its text.",
+      "evidence": ".app-build/evidence/M3-1/f19-a11y-audit.txt"
+    },
+    {
+      "name": "polish",
+      "score": 2,
+      "why": "Clean overall finish, deducted for unlabelled Setup checkbox, 'Open setting' vs 'Open settings' copy inconsistency, and 'mi'/'n' wrapping at 2.0x.",
+      "evidence": ".app-build/evidence/M3-1/f19-font20-editor-mid2.png"
+    }
+  ],
+  "console_errors": [],
+  "unverified": []
+}

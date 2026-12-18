@@ -1,0 +1,66 @@
+{
+  "evaluator": "gemini-4-neon",
+  "milestone": "final",
+  "round": 2,
+  "previous_findings": [
+    {
+      "summary": "F15 P2 (part 1): Moving Settings > Day start later past now (18:15), letting 18:15 pass so Quiet test starts at 18:15, then restoring Day start to 04:00 now updates Stage 1 to 04:00 across Today ('Due 04:00 · Quiet'), the detail sheet ('04:00 Quiet Now' and 'Missed if not done by 04:00'), and the notification ('Quiet reminder since 04:00')",
+      "fixed": true,
+      "evidence": ".app-build/evidence/final-2/p2-recheck-daystart-0400-detail.png"
+    },
+    {
+      "summary": "F15 P2 (part 2): Editing a started Quiet stage time (Quiet test Stage 1 from Day start 04:00 -> 09:00, then 09:00 -> 20:00) now updates Today and the notification to 09:00, and moving Stage 1 to future 20:00 moves today's reminder to Later today as '20:00 Upcoming' and removes its Quiet notification",
+      "fixed": true,
+      "evidence": ".app-build/evidence/final-2/p2-recheck-edit-2000-upcoming.png"
+    }
+  ],
+  "smoke": [
+    {
+      "name": "a) Unlock reminder pops on lock/unlock with the app in the background (F4)",
+      "ok": true,
+      "evidence": ".app-build/evidence/final-2/smoke-a-unlock-bg.txt"
+    },
+    {
+      "name": "b) Several active reminders pop one after another at one unlock",
+      "ok": true,
+      "evidence": ".app-build/evidence/final-2/smoke-b-multi-headsup.txt"
+    },
+    {
+      "name": "c) Done from the shade removes the notification and Today shows Done at HH:MM (F6)",
+      "ok": true,
+      "evidence": ".app-build/evidence/final-2/smoke-c-done-from-shade.png"
+    },
+    {
+      "name": "d) Editing an active task's plan does not cause a pop-up",
+      "ok": true,
+      "evidence": ".app-build/evidence/final-2/smoke-d-edit-no-popup.txt"
+    },
+    {
+      "name": "e) Several-times-a-day task: mark current dose Done, edit dose times, Done dose stays Done and new dose time appears",
+      "ok": true,
+      "evidence": ".app-build/evidence/final-2/smoke-e-multidose-edit.png"
+    },
+    {
+      "name": "f) Snooze shows 'Snoozed until' and no pop on unlock during it",
+      "ok": true,
+      "evidence": ".app-build/evidence/final-2/smoke-f-snooze-check.txt"
+    },
+    {
+      "name": "g) No FATAL/AndroidRuntime crash for the app in adb logcat -d",
+      "ok": true,
+      "evidence": ".app-build/evidence/final-2/smoke-g-logcat.txt"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P3",
+      "steps": "With sample tasks loaded around 18:01 ('Take antipyretics' has doses 10:00, 16:00, 22:00; 16:00 is Active and 10:00 was not created because its 16:00 cutoff <= activeSince), mark the 16:00 dose Done at 18:05. Then edit 'Take antipyretics' dose times from 10:00, 16:00, 22:00 to 10:00, 19:00, 21:00 and save.",
+      "expected": "Per SPEC R6 ('Editing the schedule affects only reminders still Upcoming'), 16:00 stays Done, 19:00 and 21:00 appear as Upcoming, and the 10:00 dose from 8 hours earlier does not newly activate.",
+      "actual": "16:00 stays Done and 19:00/21:00 appear as Upcoming, but removing 16:00 shifts 10:00's cutoff from 16:00 to 19:00 (> activeSince), causing materialise() to create a brand-new Active reminder for 10:00 ('Due 10:00 · On unlock + repeat', notification id=10 'Pops on unlock and every 5 min since 10:00') that pops on unlock.",
+      "evidence": ".app-build/evidence/final-2/finding-past-dose-materialised.png",
+      "where": "app/src/main/java/com/pinktakhyper/persist/engine/ReminderEngine.kt:233-244"
+    }
+  ],
+  "console_errors": [],
+  "unverified": []
+}

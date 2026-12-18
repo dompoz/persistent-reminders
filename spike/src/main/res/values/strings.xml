@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Persist spike</string>
+    <string name="fgs_reason">Shows a reminder pop-up each time the phone is unlocked while a reminder is outstanding.</string>
+</resources>
